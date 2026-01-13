@@ -1,0 +1,58 @@
+@startuml ERD
+hide circle
+
+entity users {
+  *id : BIGINT
+  --
+  email : VARCHAR
+  name : VARCHAR
+}
+
+entity accounts {
+  *id : BIGINT
+  --
+  user_id : BIGINT
+  name : VARCHAR
+  balance : DECIMAL
+}
+
+entity categories {
+  *id : BIGINT
+  --
+  user_id : BIGINT
+  name : VARCHAR
+  parent_id : BIGINT
+}
+
+entity transactions {
+  *id : BIGINT
+  --
+  user_id : BIGINT
+  account_id : BIGINT
+  amount : DECIMAL
+  category_id : BIGINT
+  occurred_at : DATETIME
+}
+
+entity budgets {
+  *id : BIGINT
+  --
+  user_id : BIGINT
+  name : VARCHAR
+}
+
+entity goals {
+  *id : BIGINT
+  --
+  user_id : BIGINT
+  name : VARCHAR
+}
+
+users ||--o{ accounts : owns
+users ||--o{ transactions : "creates"
+accounts ||--o{ transactions : "has"
+categories ||--o{ transactions : "categorized"
+users ||--o{ budgets : "has"
+users ||--o{ goals : "has"
+
+@enduml
